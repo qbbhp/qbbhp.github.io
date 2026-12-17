@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUYNH BUP BE : 0375 239 239</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bar: #0e1628;
+      --card: #151e31;
+      --card-hover: #1d2942;
+      --border: #24324d;
+      --pink: #ff4fa3;
+      --cyan: #38bdf8;
+      --yellow: #facc15;
+      --green: #4ade80;
+      --blue: #2563eb;
+      --red: #ef4444;
+      --text: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 20px 48px;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .title {
+      font-size: clamp(24px, 3.6vw, 38px);
+      font-weight: 900;
+      color: var(--pink);
+      letter-spacing: 1px;
+      text-shadow: 0 0 18px rgba(255, 79, 163, 0.45);
+    }
+
+    .clock-panel {
+      background: #05080f;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px 28px;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 24px;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .clock-time {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 4px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
+      margin-bottom: 6px;
+    }
+
+    .clock-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Thanh danh mục hàng ngang bên trên */
+    .top-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bar);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .menu-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      background: var(--card-hover);
+      color: #fff;
+    }
+
+    .menu-btn.active {
+      background: rgba(255, 79, 163, 0.14);
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .btn-side {
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #e2e8f0;
+      background: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-side:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-edit-mode.active {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .admin-bar {
+      display: none;
+      background: #111827;
+      border: 1px dashed var(--yellow);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .admin-bar.show { display: flex; }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-add { background: #16a34a; }
+    .btn-reset { background: #475569; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .card-icon svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .card-body { flex: 1; min-width: 0; }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--yellow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .card-controls {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+      justify-content: flex-end;
+    }
+    .edit-mode .card-controls { display: flex; }
+
+    .btn-ctrl {
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-item-edit { background: #0284c7; }
+    .btn-item-del { background: var(--red); }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.show { display: flex; }
+
+    .modal {
+      background: #151e31;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .modal h3 {
+      color: var(--pink);
+      margin-bottom: 16px;
+      font-size: 19px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .pin-error {
+      color: #fb7185;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap" id="mainContainer">
+    <div class="header">
+      <div class="title">QUYNH BUP BE : 0375 239 239</div>
+    </div>
+
+    <div class="clock-panel">
+      <div class="clock-time" id="clockTime">00 : 00 : 00</div>
+      <div class="clock-date" id="clockDate">Đang tải ngày...</div>
+    </div>
+
+    <div class="top-nav-row">
+      <div class="cat-tabs">
+        <span class="cat-label">Danh mục</span>
+        <button type="button" class="menu-btn active" data-cat="FRP">FRP</button>
+        <button type="button" class="menu-btn" data-cat="APK">APK</button>
+        <button type="button" class="menu-btn" data-cat="IPA">IPA</button>
+        <button type="button" class="menu-btn" data-cat="LINK">LINK</button>
+      </div>
+
+      <button type="button" class="btn-side btn-edit-mode" id="toggleEditBtn">
+        ✏️ Chỉnh sửa
+      </button>
+    </div>
+
+    <div class="admin-bar" id="adminBar">
+      <div style="font-size:13px; color:#facc15; font-weight:700;" id="adminCatLabel">
+        🔓 Đang mở khóa Chỉnh sửa — Danh mục: FRP
+      </div>
+      <div class="admin-actions">
+        <button type="button" class="btn-sm btn-add" id="btnAddItem">➕ Thêm mục</button>
+        <button type="button" class="btn-sm btn-reset" id="btnResetDefault">↺ Khôi phục gốc</button>
+      </div>
+    </div>
+
+    <div class="grid" id="apkGrid"></div>
+
+    <div class="footer">Kho Tải APK - IPA VIP PRO MAX</div>
+  </div>
+
+  <!-- Modal Nhập mã PIN -->
+  <div class="modal-bg" id="pinModalBg">
+    <div class="modal" style="max-width: 340px;">
+      <h3>🔒 Nhập mật khẩu chỉnh sửa</h3>
+      <div class="field">
+        <label>Mã PIN (chỉ quản trị viên)</label>
+        <input type="password" id="inpPin" inputmode="numeric" maxlength="10" placeholder="Nhập mã PIN..." />
+        <div class="pin-error" id="pinError">Sai mật khẩu! Vui lòng thử lại.</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm btn-reset" id="btnPinCancel">Hủy</button>
+        <button type="button" class="btn-sm btn-add" id="btnPinConfirm">Mở khóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle">Thêm mục mới</h3>
+      <input type="hidden" id="editIndex" value="-1" />
+
+      <div class="field">
+        <label>Danh mục</label>
+        <select id="inpCat">
+          <option value="FRP">FRP</option>
+          <option value="APK">APK</option>
+          <option value="IPA">IPA</option>
+          <option value="LINK">LINK</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Loại icon</label>
+        <select id="inpIconKey">
+          <option value="galaxy">Galaxy Store</option>
+          <option value="google">Google / Quick Search</option>
+          <option value="setting">Setting</option>
+          <option value="smartlock">Screen Smartlock</option>
+          <option value="files">Samsung My Files</option>
+          <option value="youtube">Youtube</option>
+          <option value="chrome">Chrome</option>
+          <option value="calculator">Calculator</option>
+          <option value="apk">APK / Tool</option>
+          <option value="ipa">IPA / iOS</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tên mục</label>
+        <input type="text" id="inpTitle" placeholder="Ví dụ: Mở / Open Google" />
+      </div>
+      <div class="field">
+        <label>Mô tả ngắn</label>
+        <input type="text" id="inpDesc" placeholder="Ví dụ: Lối tắt mở Google" />
+      </div>
+      <div class="field">
+        <label>Link / Intent</label>
+        <input type="text" id="inpUrl" placeholder="https://... hoặc intent://..." />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-sm btn-reset" id="btnModalCancel">Hủy</button>
+        <button type="button" class="btn-sm btn-add" id="btnModalSave">Lưu lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EDIT_PIN = "2509";
+    const STORAGE_KEY = "qbbhp_apk_list_v10";
+
+    const SVG_ICONS = {
+      galaxy: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#ffffff"/>
+          <path d="M16 14a6 6 0 0 1 12 0" fill="none" stroke="#ff2e93" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="11" y="14" width="22" height="18" rx="4" fill="#635bff"/>
+          <path d="M16 21c1.2 2.2 3.2 3.2 6 3.2s4.8-1 6-3.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`,
+      google: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#ffffff"/>
+          <path d="M31.6 22.2c0-.7-.1-1.3-.2-1.9H22v3.7h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/>
+          <path d="M22 32c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2h-3.3v2.6C14.7 29.7 18.1 32 22 32z" fill="#34A853"/>
+          <path d="M16.3 23.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8v-2.6H13c-.7 1.3-1 2.8-1 4.4s.4 3.1 1 4.4l3.3-2.6z" fill="#FBBC05"/>
+          <path d="M22 16c1.5 0 2.8.5 3.9 1.5l2.9-2.9C27 12.9 24.7 12 22 12c-3.9 0-7.3 2.3-9 5.6l3.3 2.6c.8-2.4 3.1-4.2 5.7-4.2z" fill="#EA4335"/>
+        </svg>`,
+      setting: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#1d8cf8"/>
+          <circle cx="22" cy="22" r="9.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="4.2 2.4"/>
+          <circle cx="22" cy="22" r="3.6" fill="#ffffff"/>
+        </svg>`,
+      smartlock: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#f59e0b"/>
+          <path d="M16.5 20v-3.5a5.5 5.5 0 0 1 11 0V20" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="13.5" y="20" width="17" height="12.5" rx="3" fill="#ffffff"/>
+          <circle cx="22" cy="26.2" r="2" fill="#f59e0b"/>
+        </svg>`,
+      files: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#d97706"/>
+          <path d="M11 15.5a2.5 2.5 0 0 1 2.5-2.5h6.2l2.2 2.5h8.6a2.5 2.5 0 0 1 2.5 2.5v11.5a2.5 2.5 0 0 1-2.5 2.5H13.5A2.5 2.5 0 0 1 11 29.5v-14z" fill="#fbbf24"/>
+        </svg>`,
+      youtube: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#ffffff"/>
+          <rect x="9" y="13" width="26" height="18" rx="5" fill="#ff0000"/>
+          <polygon points="19.5,17.5 27.5,22 19.5,26.5" fill="#ffffff"/>
+        </svg>`,
+      chrome: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#ffffff"/>
+          <circle cx="22" cy="22" r="10.5" fill="#4285F4"/>
+          <path d="M22 11.5a10.5 10.5 0 0 1 9.1 5.2H22v5.3l-4.5-7.8A10.4 10.4 0 0 1 22 11.5z" fill="#EA4335"/>
+          <path d="M12.9 16.7L17.5 24.5l2.3 4-3.7 2.8A10.5 10.5 0 0 1 12.9 16.7z" fill="#FBBC05"/>
+          <path d="M31.1 16.7a10.5 10.5 0 0 1-15 14.6l4.6-8.3h10.4z" fill="#34A853"/>
+          <circle cx="22" cy="22" r="4.4" fill="#ffffff" stroke="#4285F4" stroke-width="1.6"/>
+        </svg>`,
+      calculator: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#0ea5e9"/>
+          <rect x="13" y="11" width="18" height="22" rx="3" fill="#ffffff"/>
+          <line x1="16.5" y1="16.5" x2="20" y2="16.5" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18.25" y1="14.75" x2="18.25" y2="18.25" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="16.5" x2="27.5" y2="16.5" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18.25" cy="25" r="1.5" fill="#0284c7"/>
+          <circle cx="25.75" cy="25" r="1.5" fill="#0284c7"/>
+          <circle cx="18.25" cy="29" r="1.5" fill="#0284c7"/>
+          <circle cx="25.75" cy="29" r="1.5" fill="#0284c7"/>
+        </svg>`,
+      apk: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#16a34a"/>
+          <path d="M16.5 15l1.4-2.4M27.5 15l-1.4-2.4" stroke="#bbf7d0" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 21a7 7 0 0 1 14 0v9H15v-9z" fill="#ffffff"/>
+          <circle cx="19.5" cy="18.5" r="1.3" fill="#16a34a"/>
+          <circle cx="24.5" cy="18.5" r="1.3" fill="#16a34a"/>
+        </svg>`,
+      ipa: `
+        <svg viewBox="0 0 44 44">
+          <rect width="44" height="44" rx="11" fill="#6366f1"/>
+          <path d="M22 12v14m0 0l-4.5-4.5M22 26l4.5-4.5M14 31h16" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>`
+    };
+
+    const DEFAULT_APK_LIST = [
+      {
+        cat: "FRP",
+        iconKey: "galaxy",
+        title: "Mở / Open Galaxy Store",
+        desc: "Lối tắt Galaxy Store",
+        url: "intent://apps.samsung.com#Intent;package=com.sec.android.app.samsungapps;end"
+      },
+      {
+        cat: "FRP",
+        iconKey: "google",
+        title: "Mở / Open Quick Search Box",
+        desc: "Lối tắt Google Search",
+        url: "intent://#Intent;package=com.google.android.googlequicksearchbox;end"
+      },
+      {
+        cat: "FRP",
+        iconKey: "google",
+        title: "Mở / Open Google",
+        desc: "Mở trang chủ Google",
+        url: "https://www.google.com"
+      },
+      {
+        cat: "FRP",
+        iconKey: "setting",
+        title: "Mở / Open Setting",
+        desc: "Mở Cài đặt thiết bị",
+        url: "intent://settings#Intent;action=android.settings.SETTINGS;end"
+      },
+      {
+        cat: "FRP",
+        iconKey: "smartlock",
+        title: "Mở / Open Screen Smartlock",
+        desc: "Mở Cài đặt khóa màn hình",
+        url: "intent://#Intent;action=android.app.action.SET_NEW_PASSWORD;end"
+      },
+      {
+        cat: "FRP",
+        iconKey: "files",
+        title: "Mở / Open Samsung My Files",
+        desc: "Mở Quản lý file Samsung",
+        url: "intent://#Intent;package=com.sec.android.app.myfiles;end"
+      },
+      {
+        cat: "FRP",
+        iconKey: "youtube",
+        title: "Mở / Open Youtube",
+        desc: "Mở ứng dụng YouTube",
+        url: "https://m.youtube.com"
+      },
+      {
+        cat: "FRP",
+        iconKey: "chrome",
+        title: "Mở / Open Chrome",
+        desc: "Mở trình duyệt Chrome",
+        url: "googlechrome://navigate?url=https://www.google.com"
+      },
+      {
+        cat: "FRP",
+        iconKey: "calculator",
+        title: "Mở / Open Calculator",
+        desc: "Mở Máy tính",
+        url: "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end"
+      },
+      {
+        cat: "APK",
+        iconKey: "apk",
+        title: "TEN APP APK 1",
+        desc: "Phiên bản v1.0 — Bấm để tải",
+        url: "https://github.com/qbbhp/qbbhp.github.io/releases/latest/download/app1.apk"
+      },
+      {
+        cat: "IPA",
+        iconKey: "ipa",
+        title: "TEN APP IPA 1",
+        desc: "Bản cài iOS — Bấm để tải",
+        url: "https://example.com/app1.ipa"
+      },
+      {
+        cat: "LINK",
+        iconKey: "chrome",
+        title: "LINK HỖ TRỢ 1",
+        desc: "Liên kết nhanh — Bấm để mở",
+        url: "https://example.com/link-1"
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get("tab") === "frp-clean" ? "FRP" : "FRP";
+    let isUnlocked = false;
+    let isEditMode = false;
+    let apkList = loadData();
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_APK_LIST));
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apkList));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getIconSvg(item) {
+      const key = item.iconKey || (item.cat === "APK" ? "apk" : item.cat === "IPA" ? "ipa" : "setting");
+      return SVG_ICONS[key] || SVG_ICONS.setting;
+    }
+
+    function updateMenuUI() {
+      document.querySelectorAll(".menu-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCat);
+      });
+      document.getElementById("adminCatLabel").textContent =
+        `🔓 Đang mở khóa Chỉnh sửa — Danh mục: ${activeCat}`;
+    }
+
+    function updateUIState() {
+      const editBtn = document.getElementById("toggleEditBtn");
+      const bar = document.getElementById("adminBar");
+      const container = document.getElementById("mainContainer");
+
+      if (isEditMode && isUnlocked) {
+        editBtn.classList.add("active");
+        editBtn.innerHTML = "✅ Xong";
+        bar.classList.add("show");
+        container.classList.add("edit-mode");
+      } else {
+        editBtn.classList.remove("active");
+        editBtn.innerHTML = "✏️ Chỉnh sửa";
+        bar.classList.remove("show");
+        container.classList.remove("edit-mode");
+      }
+    }
+
+    function openPinModal() {
+      document.getElementById("inpPin").value = "";
+      document.getElementById("pinError").style.display = "none";
+      document.getElementById("pinModalBg").classList.add("show");
+      setTimeout(() => document.getElementById("inpPin").focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModalBg").classList.remove("show");
+    }
+
+    function confirmPin() {
+      const val = document.getElementById("inpPin").value.trim();
+      if (val === EDIT_PIN) {
+        isUnlocked = true;
+        isEditMode = true;
+        closePinModal();
+        updateUIState();
+      } else {
+        document.getElementById("pinError").style.display = "block";
+        document.getElementById("inpPin").value = "";
+        document.getElementById("inpPin").focus();
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById("apkGrid");
+      grid.innerHTML = "";
+
+      const filtered = apkList
+        .map((item, realIdx) => ({ item, realIdx }))
+        .filter(({ item }) => (item.cat || "APK") === activeCat);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-box">Chưa có mục nào trong danh mục <b>${escapeHtml(activeCat)}</b>.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ item, realIdx }) => {
+        const wrap = document.createElement("div");
+        wrap.className = "card-wrap";
+
+        const a = document.createElement("a");
+        a.className = "card";
+        a.href = item.url || "#";
+        a.rel = "noopener noreferrer";
+        if (/^https?:\/\//i.test(item.url || "")) {
+          a.target = "_blank";
+        }
+        a.addEventListener("click", (e) => {
+          if (isEditMode && isUnlocked) {
+            e.preventDefault();
+            openModal(realIdx);
+          }
+        });
+
+        a.innerHTML = `
+          <div class="card-icon">${getIconSvg(item)}</div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            <div class="card-desc">${escapeHtml(item.desc)}</div>
+          </div>
+        `;
+
+        const ctrls = document.createElement("div");
+        ctrls.className = "card-controls";
+
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "btn-ctrl btn-item-edit";
+        btnEdit.textContent = "✏️ Sửa";
+        btnEdit.addEventListener("click", () => openModal(realIdx));
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn-ctrl btn-item-del";
+        btnDel.textContent = "🗑️ Xóa";
+        btnDel.addEventListener("click", () => deleteItem(realIdx));
+
+        ctrls.appendChild(btnEdit);
+        ctrls.appendChild(btnDel);
+
+        wrap.appendChild(a);
+        wrap.appendChild(ctrls);
+        grid.appendChild(wrap);
+      });
+    }
+
+    function openModal(realIdx) {
+      if (!isUnlocked) { openPinModal(); return; }
+      document.getElementById("editIndex").value = realIdx;
+      if (realIdx === -1) {
+        document.getElementById("modalTitle").textContent = `Thêm mục ${activeCat} mới`;
+        document.getElementById("inpCat").value = activeCat;
+        document.getElementById("inpIconKey").value = activeCat === "FRP" ? "setting" : activeCat === "IPA" ? "ipa" : "apk";
+        document.getElementById("inpTitle").value = "";
+        document.getElementById("inpDesc").value = "";
+        document.getElementById("inpUrl").value = "";
+      } else {
+        const item = apkList[realIdx];
+        document.getElementById("modalTitle").textContent = "Sửa mục";
+        document.getElementById("inpCat").value = item.cat || activeCat;
+        document.getElementById("inpIconKey").value = item.iconKey || "setting";
+        document.getElementById("inpTitle").value = item.title || "";
+        document.getElementById("inpDesc").value = item.desc || "";
+        document.getElementById("inpUrl").value = item.url || "";
+      }
+      document.getElementById("modalBg").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").classList.remove("show");
+    }
+
+    function saveItem() {
+      if (!isUnlocked) return;
+      const realIdx = parseInt(document.getElementById("editIndex").value, 10);
+      const cat = document.getElementById("inpCat").value;
+      const iconKey = document.getElementById("inpIconKey").value;
+      const title = document.getElementById("inpTitle").value.trim();
+      const desc = document.getElementById("inpDesc").value.trim();
+      const url = document.getElementById("inpUrl").value.trim();
+
+      if (!title || !url) {
+        alert("Anh nhập đủ Tên mục và Link nhé!");
+        return;
+      }
+
+      const data = { cat, iconKey, title, desc, url };
+
+      if (realIdx === -1) {
+        apkList.push(data);
+      } else {
+        apkList[realIdx] = data;
+      }
+      activeCat = cat;
+      saveData();
+      updateMenuUI();
+      render();
+      closeModal();
+    }
+
+    function deleteItem(realIdx) {
+      if (!isUnlocked) return;
+      if (confirm(`Xóa mục "${apkList[realIdx].title}"?`)) {
+        apkList.splice(realIdx, 1);
+        saveData();
+        render();
+      }
+    }
+
+    function resetDefault() {
+      if (confirm("Khôi phục lại danh sách gốc?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        apkList = JSON.parse(JSON.stringify(DEFAULT_APK_LIST));
+        render();
+      }
+    }
+
+    function handleSelectCat(cat) {
+      activeCat = cat;
+      if (cat === "FRP" && !(isEditMode && isUnlocked)) {
+        const cleanUrl = `${window.location.pathname}?tab=frp-clean`;
+        if (window.location.search !== "?tab=frp-clean") {
+          window.location.href = cleanUrl;
+          return;
+        }
+      }
+      updateMenuUI();
+      render();
+    }
+
+    document.querySelectorAll(".menu-btn").forEach((btn) => {
+      btn.addEventListener("click", () => handleSelectCat(btn.dataset.cat));
+    });
+
+    document.getElementById("toggleEditBtn").addEventListener("click", () => {
+      if (isEditMode && isUnlocked) {
+        isEditMode = false;
+        isUnlocked = false;
+        updateUIState();
+        return;
+      }
+      openPinModal();
+    });
+
+    document.getElementById("btnPinCancel").addEventListener("click", closePinModal);
+    document.getElementById("btnPinConfirm").addEventListener("click", confirmPin);
+    document.getElementById("inpPin").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") confirmPin();
+    });
+
+    document.getElementById("btnAddItem").addEventListener("click", () => openModal(-1));
+    document.getElementById("btnResetDefault").addEventListener("click", resetDefault);
+    document.getElementById("btnModalCancel").addEventListener("click", closeModal);
+    document.getElementById("btnModalSave").addEventListener("click", saveItem);
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("clockTime").textContent = `${hh} : ${mm} : ${ss}`;
+
+      const days = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      const d = String(now.getDate()).padStart(2, "0");
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const y = now.getFullYear();
+      document.getElementById("clockDate").textContent = `${days[now.getDay()]}, ${d}/${m}/${y}`;
+    }
+
+    updateMenuUI();
+    render();
+    updateUIState();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
